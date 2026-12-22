@@ -24,8 +24,8 @@
   --t5: #4a1d21; --t6: #521f24; --t7: #5a2228; --t8: #5e1f26;
 
   /* background blobs */
-  --blob1: #f6cfd6; --blob2: #d8d2fa; --blob3: #f3d6e6; --blob4: #e9c3cb;
-  --blob-opacity: 0.75;
+  --blob1: #f6b3c3; --blob2: #c3b6ff; --blob3: #f4b6d9; --blob4: #eba0b2;
+  --blob-opacity: 0.85;
 
   /* bar textures (greyscale noise, blended with soft-light) */
   --tex-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.4 0 0 0 -.27 1.4 0 0 0 -.27 1.4 0 0 0 -.27 0 0 0 0 .45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -177,6 +177,11 @@ body {
   pointer-events: none;
 }
 .title span:nth-child(odd)::after { background-position: 37px 61px, 210px 40px, 90px 120px; }
+
+/* U + R ligature: one element, negative letter-spacing pulls R onto U's
+   right stem so they share it (margin cancels the trailing spacing) */
+.title .lig { letter-spacing: -0.3em; margin-right: 0.3em; }
+.title .lig::after { right: -0.4em; } /* texture must reach past the narrowed box */
 
 @keyframes drop {
   from { transform: translateY(-70%) rotate(-10deg); opacity: 0; }
